@@ -23,3 +23,7 @@ Route::apiResource('tasks', TaskController::class);
 Route::post('tasks/{taskId}/categories', [TaskController::class, 'addCategoriesToTask']);
 Route::get('tasks/{taskId}/categories', [TaskController::class, 'getTaskCategories']);
 Route::get('categories/{categoryId}/tasks', [TaskController::class, 'getCategoriesTask']);
+
+Route::post('register', [UserController::class, 'register']);
+Route::post('login', [UserController::class, 'login']);
+Route::post('logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
