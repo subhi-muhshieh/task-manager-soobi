@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
+use App\Models\Category;
 use App\Models\Task;
+use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
@@ -30,7 +32,7 @@ class TaskController extends Controller
         return response()->json($task, 200);
     }
 
-    public function get_info(int $id)
+    public function show(int $id)
     {
         $task = Task::findOrFail($id);
 
@@ -43,5 +45,34 @@ class TaskController extends Controller
         $task->delete();
 
         return response()->json(null, 204);
+    }
+
+    public function gettaskuser(int $id)
+    {
+        $user = Task::find($id)->user;
+
+        return response()->json($user, 200);
+    }
+
+    public function addCategoriesToTask(Request $request, int $taskId)
+    {
+        $task = Task::findOrFail($taskId);
+        $task->categories()->attach($request->category_id);
+
+        return response()->json('Category attached successfully', 200);
+    }
+
+    public function getTaskCategories(int $taskId)
+    {
+        $categories = Task::findOrFail($taskId)->categories;
+
+        return response()->json($categories, 200);
+    }
+
+    public function getCategoriesTask(int $categoryId)
+    {
+        $tasks = Category::findOrFail($categoryId)->tasks;
+
+        return response()->json($tasks, 200);
     }
 }

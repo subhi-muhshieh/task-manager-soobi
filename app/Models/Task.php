@@ -10,5 +10,15 @@ class Task extends Model
 
     protected $primaryKey = 'id';
 
-    protected $fillable = ['title', 'description', 'priority'];
+    protected $fillable = ['title', 'description', 'priority', 'user_id'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_task');
+    }
 }
