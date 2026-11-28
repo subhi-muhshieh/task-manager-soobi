@@ -16,4 +16,11 @@ class ProfileController extends Controller
             'profile' => $profile,
         ], 201);
     }
+
+    public function show(int $id)
+    {
+        $profile = Profile::where('user_id', $id)->first();
+
+        return response()->json($profile, 200);
+    }
 }

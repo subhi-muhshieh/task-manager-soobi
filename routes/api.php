@@ -10,4 +10,5 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::apiResource('tasks', TaskController::class);
-Route::post('profiles', [ProfileController::class, 'store']);
+Route::post('profile', [ProfileController::class, 'store']);
+Route::get('profile/{id}', [ProfileController::class, 'show']);
