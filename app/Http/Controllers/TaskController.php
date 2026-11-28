@@ -7,26 +7,35 @@ use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Category;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
     public function store(StoreTaskRequest $request)
     {
-        $task = Task::create($request->validated());
+        $userId = Auth::user()->id;
+        $validateData = $request->validated();
+        $validateData['user_id'] = $userId;
+        $task = Task::create($validateData);
 
         return response()->json($task, 201);
     }
 
     public function index()
     {
-        $tasks = Task::all();
+        $tasks = Auth::user()->tasks;
 
         return response($tasks);
     }
 
     public function update(UpdateTaskRequest $request, int $id)
     {
+        $user_id = Auth::user()->id;
         $task = Task::findOrFail($id);
+        if ($task->user_id != $user_id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
         $task->update($request->validated());
 
         return response()->json($task, 200);

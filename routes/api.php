@@ -6,24 +6,29 @@ use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+    Route::post('profiles', [ProfileController::class, 'store']);
+    Route::get('profile/{id}', [ProfileController::class, 'show']);
 
-Route::post('profiles', [ProfileController::class, 'store']);
-Route::get('profile/{id}', [ProfileController::class, 'show']);
+    Route::prefix('user')->group(function () {
+        Route::get('/{id}/profiles', [UserController::class, 'getprofile']);
+        Route::put('/{id}/profiles', [UserController::class, 'updateprofile']);
+        Route::get('/{id}/tasks', [UserController::class, 'getusertasks']);
+    });
 
-Route::get('user/{id}/profiles', [UserController::class, 'getprofile']);
-Route::put('user/{id}/profiles', [UserController::class, 'updateprofile']);
-Route::get('user/{id}/tasks', [UserController::class, 'getusertasks']);
+    Route::prefix('tasks')->group(function () {
+        Route::get('/{id}/user', [TaskController::class, 'gettaskuser']);
+        Route::apiResource('', TaskController::class);
+        Route::post('/{taskId}/categories', [TaskController::class, 'addCategoriesToTask']);
+        Route::get('/{taskId}/categories', [TaskController::class, 'getTaskCategories']);
 
-Route::get('tasks/{id}/user', [TaskController::class, 'gettaskuser']);
-Route::apiResource('tasks', TaskController::class);
+    });
+    Route::get('categories/{categoryId}/tasks', [TaskController::class, 'getCategoriesTask']);
 
-Route::post('tasks/{taskId}/categories', [TaskController::class, 'addCategoriesToTask']);
-Route::get('tasks/{taskId}/categories', [TaskController::class, 'getTaskCategories']);
-Route::get('categories/{categoryId}/tasks', [TaskController::class, 'getCategoriesTask']);
-
+    Route::post('logout', [UserController::class, 'logout']);
+});
 Route::post('register', [UserController::class, 'register']);
 Route::post('login', [UserController::class, 'login']);
-Route::post('logout', [UserController::class, 'logout'])->middleware('auth:sanctum');
