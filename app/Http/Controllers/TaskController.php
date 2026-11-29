@@ -21,9 +21,23 @@ class TaskController extends Controller
         return response()->json($task, 201);
     }
 
+    public function getAllTasks()
+    {
+        $tasks = Task::all();
+
+        return response($tasks);
+    }
+
     public function index()
     {
         $tasks = Auth::user()->tasks;
+
+        return response($tasks);
+    }
+
+    public function getTasksByPriority()
+    {
+        $tasks = Auth::user()->tasks()->orderByRaw("FIELD(Priority, 'high','medium','low')")->get();
 
         return response($tasks);
     }
@@ -83,5 +97,31 @@ class TaskController extends Controller
         $tasks = Category::findOrFail($categoryId)->tasks;
 
         return response()->json($tasks, 200);
+    }
+
+    public function addToFavourites(int $taskId)
+    {
+        Task::findOrFail($taskId);
+        Auth::user()->favouriteTasks()->syncWithoutDetaching($taskId);
+
+        return response()->json(['message' => 'Task added to favourites!'], 200);
+    }
+
+    public function removeFromFavourites(int $taskId)
+    {
+        Task::findOrFail($taskId);
+        Auth::user()->favouriteTasks()->detach($taskId);
+
+        return response()->json(['message' => 'Task removed from favourites.'], 200);
+    }
+
+    public function getFavouriteTasks()
+    {
+        $favouriteTasks = Auth::user()->favouriteTasks;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $favouriteTasks,
+        ], 200);
     }
 }

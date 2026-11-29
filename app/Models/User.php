@@ -51,4 +51,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }
+
+    public function favouriteTasks()
+    {
+        return $this->belongsToMany(Task::class, 'favourites');
+    }
 }

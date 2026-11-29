@@ -21,4 +21,9 @@ class Task extends Model
     {
         return $this->belongsToMany(Category::class, 'category_task');
     }
+
+    public function favouriteByUser()
+    {
+        return $this->belongsToMany(User::class, 'favourites');
+    }
 }

@@ -25,7 +25,7 @@ class StoreTaskRequest extends FormRequest
         return [
             'title' => 'required|string|max:40',
             'description' => 'nullable|string',
-            'priority' => 'required|integer|min:1|max:5',
+            'priority' => 'required|in:high,medium,low',
         ];
     }
 

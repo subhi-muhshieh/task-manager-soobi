@@ -21,11 +21,21 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('tasks')->group(function () {
         Route::get('/{id}/user', [TaskController::class, 'gettaskuser']);
+
         Route::apiResource('', TaskController::class);
+
         Route::post('/{taskId}/categories', [TaskController::class, 'addCategoriesToTask']);
         Route::get('/{taskId}/categories', [TaskController::class, 'getTaskCategories']);
 
+        Route::post('/{id}/favourite', [TaskController::class, 'addToFavourites']);
+        Route::delete('/{id}/favourite', [TaskController::class, 'removeFromFavourites']);
+        Route::get('/favourites', [TaskController::class, 'getFavouriteTasks']);
+
     });
+
+    Route::get('task/all', [TaskController::class, 'getAllTasks'])->middleware('CheckUser');
+    Route::get('task/ordered', [TaskController::class, 'getTasksByPriority']);
+
     Route::get('categories/{categoryId}/tasks', [TaskController::class, 'getCategoriesTask']);
 
     Route::post('logout', [UserController::class, 'logout']);
