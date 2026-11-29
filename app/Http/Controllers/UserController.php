@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateProfileRequest;
+use App\Http\Resources\UserResource;
 use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -85,8 +86,8 @@ class UserController extends Controller
     public function getuser()
     {
         $user_id = Auth::user()->id;
-        $userData = User::findOrFail($user_id);
+        $userData = User::with('profile')->findOrFail($user_id);
 
-        return response()->json($userData, 200);
+        return new UserResource($userData);
     }
 }
