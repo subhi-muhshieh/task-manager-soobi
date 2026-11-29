@@ -32,12 +32,9 @@ class StoreTaskRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.string' => 'The title must be a string dumbass',
-            'title.max' => 'Tf you tryna achieve? only up to 40 characters',
-            'description.string' => 'Seriously? you want to do a "true"? a string bitch',
-            'priority.integer' => 'Wtf, this has a priority of a clause? a number you dumb fuck',
-            'priority.min' => 'If this has no priority, why would you add it? your first priority should be your first priority, 1',
-            'priority.max' => 'Ok shut up, on a scale from 1 to 5',
+            'title.string' => 'The title must be a string',
+            'title.max' => 'only up to 40 characters',
+            'description.string' => 'The description must be a string',
         ];
     }
 }
