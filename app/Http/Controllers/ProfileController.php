@@ -4,12 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreProfileRequest;
 use App\Models\Profile;
+use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
     public function store(StoreProfileRequest $request)
     {
-        $profile = Profile::create($request->validated());
+        $userId = Auth::user()->id;
+        $validatedData = $request->validated();
+        $validatedData['user_id'] = $userId;
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('my photo', 'public');
+
+        }
+
+        $profile = Profile::create($validatedData);
 
         return response()->json([
             'message' => 'profile created successfully. ',

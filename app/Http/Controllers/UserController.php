@@ -81,4 +81,12 @@ class UserController extends Controller
 
         return response()->json($tasks, 200);
     }
+
+    public function getuser()
+    {
+        $user_id = Auth::user()->id;
+        $userData = User::findOrFail($user_id);
+
+        return response()->json($userData, 200);
+    }
 }

@@ -23,11 +23,11 @@ class StoreProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => 'required|exists:users,id',
             'phone' => 'nullable|string|max:15',
             'address' => 'nullable|string|max:100',
             'date_of_birth' => 'nullable|date',
             'bio' => 'nullable|string',
+            'image' => 'required|image|mimes:,jpeg|max:2048',
         ];
     }
 }
