@@ -15,11 +15,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{id}/profiles', [UserController::class, 'updateprofile']);
         Route::get('/{id}/tasks', [UserController::class, 'getusertasks']);
     });
-
+    Route::apiResource('tasks', TaskController::class);
     Route::prefix('tasks')->group(function () {
         Route::get('/{id}/user', [TaskController::class, 'gettaskuser']);
-
-        Route::apiResource('', TaskController::class);
 
         Route::post('/{taskId}/categories', [TaskController::class, 'addCategoriesToTask']);
         Route::get('/{taskId}/categories', [TaskController::class, 'getTaskCategories']);

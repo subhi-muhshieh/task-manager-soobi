@@ -6,6 +6,8 @@ use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Category;
 use App\Models\Task;
+use Exception;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -64,10 +66,24 @@ class TaskController extends Controller
 
     public function destroy(int $id)
     {
-        $task = Task::findOrFail($id);
-        $task->delete();
+        try {
+            $task = Task::findOrFail($id);
+            $task->delete();
 
-        return response()->json(null, 204);
+            return response()->json('Task deleted successfully', 204);
+
+        } catch (ModelNotFoundException $m) {
+            return response()->json([
+                'error' => 'Task not found',
+                'details' => $m->getMessage(),
+            ], 404);
+        } catch (Exception $m) {
+            return response()->json([
+                'error' => 'Something went wrong while deleting the task',
+                'details' => $m->getMessage(),
+            ], 404);
+        }
+
     }
 
     public function gettaskuser(int $id)
